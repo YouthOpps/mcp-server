@@ -9,7 +9,7 @@ let refreshAt = 0;
 async function loadSnapshot() {
   if (snapshot && Date.now() < refreshAt) return snapshot;
   const response = await fetch(site + '/mcp-v1.json', {
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) throw new Error('Index unavailable');
